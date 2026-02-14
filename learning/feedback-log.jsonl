@@ -1,0 +1,4 @@
+# Copyright (c) 2026 MicronLogic LLC
+# Board of Directors — User Feedback Log
+# Each line is a JSON object recording user corrections and preferences.
+# Format: {"timestamp": "ISO-8601", "type": "correction|override|preference", "task_domain": "...", "original_model": "...", "corrected_to": "...", "reason": "...", "weight": 10}

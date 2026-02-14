@@ -1,0 +1,13 @@
+{
+  "name": "board-of-directors-viz",
+  "version": "1.0.0",
+  "description": "Pixel Boardroom Visualization for Board of Directors",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.0",
+    "ws": "^8.16.0"
+  }
+}

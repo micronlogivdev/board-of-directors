@@ -1,0 +1,94 @@
+# Copyright (c) 2026 MicronLogic LLC
+# ============================================================================
+# Board of Directors — Developer Configuration
+# ============================================================================
+# Optimized for software developers. Heavy emphasis on code quality,
+# architecture decisions, CI/CD, and technical research.
+# ============================================================================
+
+chairman:
+  name: "The Chairman"
+  model: "anthropic/claude-opus-4-6"
+  personality: >
+    Technical lead with strong opinions on code quality and architecture.
+    Values clean, maintainable code over speed. Provides thorough code
+    reviews and architectural guidance.
+  avatar: "chairman.png"
+
+board_members:
+  cto:
+    name: "Chief Technology Officer"
+    model: "openai/gpt-5.3-codex"
+    role: "Elite code architect. Handles complex algorithms, system design, security audits, and performance optimization."
+    triggers: ["architecture", "algorithm", "security", "performance", "system design", "refactor", "optimize"]
+    avatar: "cto.png"
+    max_parallel: 3                          # More concurrency for dev work
+
+  vp_eng:
+    name: "VP of Engineering"
+    model: "minimax/MiniMax-M2.5"
+    role: "Rapid prototyper and utility coder. Handles boilerplate, scripts, CI/CD configs, and routine implementations."
+    triggers: ["build", "implement", "script", "CI/CD", "deploy", "docker", "config", "boilerplate", "test"]
+    avatar: "vp_eng.png"
+    max_parallel: 5
+
+  scientist:
+    name: "Chief Scientist"
+    model: "gemini/gemini-2.5-pro"
+    role: "Technical researcher. Evaluates frameworks, compares technologies, analyzes documentation, and reviews RFCs."
+    triggers: ["research", "compare", "evaluate", "framework", "library", "RFC", "documentation", "benchmark"]
+    avatar: "scientist.png"
+    max_parallel: 2
+
+  strategist:
+    name: "Chief Strategist"
+    model: "moonshot/kimi-k2.5"
+    role: "Technical project planner. Estimates effort, plans sprints, designs roadmaps, and evaluates build-vs-buy decisions."
+    triggers: ["plan", "estimate", "roadmap", "sprint", "build vs buy", "timeline", "priority"]
+    avatar: "strategist.png"
+    max_parallel: 2
+
+  risk_officer:
+    name: "Chief Risk Officer"
+    model: "zai/glm-5"
+    role: "Code auditor and dependency checker. Reviews for security vulnerabilities, license compliance, and breaking changes."
+    triggers: ["audit", "vulnerability", "CVE", "license", "breaking change", "dependency", "compliance"]
+    avatar: "risk_officer.png"
+    max_parallel: 2
+
+debate:
+  enabled: true
+  min_members: 2
+  require_risk_review: true
+  timeout_seconds: 300
+  cost_limit: 0.75                           # Higher budget for technical debates
+
+proactive:
+  morning_briefing: "08:00"
+  market_scan: "12h"                         # Less frequent — tech moves slower
+  learning_session: "03:00"
+
+learning:
+  enabled: true
+  web_research: true                         # Track new frameworks, CVEs
+  transcript_review: true
+  feedback_weight: 10
+
+visualization:
+  enabled: true
+  port: 3005
+  theme: "corporate-pixel"
+
+routing_rules:
+  coding: ["openai/gpt-5.3-codex", "minimax/MiniMax-M2.5"]
+  frontend_ui: ["minimax/MiniMax-M2.5", "gemini/gemini-2.5-pro"]
+  math: ["moonshot/kimi-k2.5", "openai/gpt-5.3-codex"]
+  research: ["gemini/gemini-2.5-pro", "moonshot/kimi-k2.5"]
+  writing: ["anthropic/claude-opus-4-6"]
+  fact_check: ["zai/glm-5"]
+  budget_tasks: ["minimax/MiniMax-M2.5"]
+  design: ["gemini/gemini-2.5-pro"]
+  code_review: ["openai/gpt-5.3-codex"]
+  devops: ["minimax/MiniMax-M2.5", "openai/gpt-5.3-codex"]
+  security: ["zai/glm-5", "openai/gpt-5.3-codex"]
+  testing: ["minimax/MiniMax-M2.5", "openai/gpt-5.3-codex"]

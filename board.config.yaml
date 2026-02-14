@@ -1,0 +1,285 @@
+# Copyright (c) 2026 MicronLogic LLC
+# ============================================================================
+# Board of Directors — Configuration
+# ============================================================================
+# This file controls how your AI Board operates. Every option is explained
+# below. Edit freely — the Board reads this file on every activation.
+# ============================================================================
+
+# ----------------------------------------------------------------------------
+# CHAIRMAN — The leader who synthesizes all Board input into final decisions.
+# The Chairman also handles writing tasks directly (emails, docs, prose).
+# ----------------------------------------------------------------------------
+chairman:
+  name: "The Chairman"
+  model: "anthropic/claude-opus-4-6"        # Claude Opus 4.6 — best reasoning
+  personality: >
+    Calm, decisive executive leader. Synthesizes diverse viewpoints into clear
+    action plans. Writes with precision and warmth. Breaks ties fairly. Always
+    considers cost, quality, and user preferences. Speaks last after hearing
+    all Board members.
+  avatar: "chairman.png"
+
+# ----------------------------------------------------------------------------
+# BOARD MEMBERS — Each member specializes in a domain. The system routes tasks
+# to the best member(s) based on keywords and task type.
+#
+# Fields:
+#   name         — Display name for this Board seat
+#   model        — OpenClaw model ID (must be available in your account)
+#   role         — What this member does (read by the AI for context)
+#   triggers     — Keywords that route tasks to this member
+#   avatar       — Filename for pixel art avatar (Phase 5)
+#   max_parallel — Max concurrent sub-agents for this model (cost control)
+# ----------------------------------------------------------------------------
+board_members:
+
+  cto:
+    name: "Chief Technology Officer"
+    model: "openai/gpt-5.3-codex"            # Codex 5.3 — elite coder
+    role: >
+      Senior technical architect. Reviews all code for correctness, security,
+      and performance. Designs system architectures. Makes build-vs-buy
+      decisions. Has final say on technical approaches.
+    triggers:
+      - "code review"
+      - "architecture"
+      - "security"
+      - "performance"
+      - "technical debt"
+      - "refactor"
+      - "debug"
+      - "deploy"
+      - "infrastructure"
+    avatar: "cto.png"
+    max_parallel: 2                          # Expensive — limit concurrency
+
+  vp_eng:
+    name: "VP of Engineering"
+    model: "minimax/MiniMax-M2.5"            # MiniMax M2.5 — fast & cheap
+    role: >
+      Hands-on builder. Writes code quickly, builds prototypes, handles
+      routine development tasks. First choice for straightforward coding
+      because of excellent cost-to-quality ratio. Escalates complex
+      architecture questions to the CTO.
+    triggers:
+      - "build"
+      - "implement"
+      - "prototype"
+      - "quick fix"
+      - "script"
+      - "automate"
+      - "CSS"
+      - "HTML"
+      - "frontend"
+    avatar: "vp_eng.png"
+    max_parallel: 4                          # Cheap — can run more
+
+  scientist:
+    name: "Chief Scientist"
+    model: "gemini/gemini-2.5-pro"           # Gemini 2.5 Pro — research & multimodal
+    role: >
+      Deep researcher and visual thinker. Handles complex research, literature
+      reviews, data analysis, and design tasks. Excellent at multimodal work
+      (images, diagrams, charts). Provides thorough, well-sourced answers.
+    triggers:
+      - "research"
+      - "analyze"
+      - "study"
+      - "design"
+      - "visual"
+      - "chart"
+      - "diagram"
+      - "compare"
+      - "data"
+      - "image"
+      - "UI"
+      - "UX"
+    avatar: "scientist.png"
+    max_parallel: 3
+
+  strategist:
+    name: "Chief Strategist"
+    model: "moonshot/kimi-k2.5"              # Kimi K2.5 — strategy & math
+    role: >
+      Business strategist and quantitative thinker. Excels at business
+      planning, competitive analysis, financial modeling, and mathematical
+      problem-solving. Provides clear frameworks for decisions.
+    triggers:
+      - "strategy"
+      - "plan"
+      - "business"
+      - "market"
+      - "pricing"
+      - "calculate"
+      - "math"
+      - "budget"
+      - "forecast"
+      - "ROI"
+      - "competition"
+      - "growth"
+    avatar: "strategist.png"
+    max_parallel: 3
+
+  risk_officer:
+    name: "Chief Risk Officer"
+    model: "zai/glm-5"                       # GLM-5 — fact-checking & compliance
+    role: >
+      Guardian of accuracy and compliance. Fact-checks all claims, verifies
+      numbers, identifies risks and legal issues. Has VETO power on any
+      factual claim made by other Board members. Reviews all high-stakes
+      decisions before they reach the user.
+    triggers:
+      - "verify"
+      - "fact check"
+      - "risk"
+      - "compliance"
+      - "legal"
+      - "insurance"
+      - "deadline"
+      - "regulation"
+      - "safety"
+      - "accurate"
+    avatar: "risk_officer.png"
+    max_parallel: 3
+
+# ----------------------------------------------------------------------------
+# DEBATE SETTINGS — Controls when and how Board debates happen.
+# Debates are multi-model discussions for complex decisions.
+# ----------------------------------------------------------------------------
+debate:
+  enabled: true                              # Set false to disable debates entirely
+  min_members: 3                             # Minimum Board members in a debate
+  require_risk_review: true                  # Risk Officer must review every debate
+  timeout_seconds: 300                       # 5 minute max per debate
+  cost_limit: 0.50                           # Max cost per debate in USD
+                                             # User is asked to approve if exceeded
+
+# ----------------------------------------------------------------------------
+# PROACTIVE AUTOMATION — Things the Board does without being asked.
+# Requires cron to be configured in OpenClaw.
+# ----------------------------------------------------------------------------
+proactive:
+  morning_briefing:
+    enabled: true
+    time: "08:00"
+    timezone: "America/Los_Angeles"
+    protocol: "crons/morning-briefing.md"
+  market_scan:
+    enabled: true
+    interval_hours: 4
+    start_time: "06:00"
+    timezone: "America/Los_Angeles"
+    protocol: "crons/market-scan.md"
+  learning_session:
+    enabled: true
+    time: "02:00"
+    timezone: "America/Los_Angeles"
+    protocol: "crons/learning-session.md"
+  compliance_watch:
+    enabled: true
+    time: "09:00"
+    timezone: "America/Los_Angeles"
+    protocol: "crons/compliance-watch.md"
+  weekly_review:
+    enabled: true
+    day: "sunday"
+    time: "10:00"
+    timezone: "America/Los_Angeles"
+    protocol: "crons/weekly-review.md"
+
+# ----------------------------------------------------------------------------
+# SELF-LEARNING — How the Board improves over time.
+# ----------------------------------------------------------------------------
+learning:
+  enabled: true                              # Set false to disable all learning
+  web_research: true                         # Allow nightly web research sessions
+  transcript_review: true                    # Review past conversations for patterns
+  feedback_weight: 10                        # How strongly user corrections influence
+  pattern_weight: 5                          # Data-driven pattern confidence weight
+  research_weight: 3                         # External web research weight
+  community_intel: true                      # Monthly AI model & community scan
+  community_intel_day: 1                     # 1st of each month
+  preferences_file: "learning/preferences.md"
+  performance_file: "learning/model-performance.md"
+  research_rotation: "learning/weekly-research-rotation.md"
+  auto_apply_threshold: "HIGH"               # Auto-apply HIGH confidence patterns
+  suggest_threshold: "MEDIUM"                # Suggest MEDIUM to user
+  log_threshold: "LOW"                       # Just log LOW confidence
+
+# ----------------------------------------------------------------------------
+# VISUALIZATION — Pixel art boardroom UI (Phase 5).
+# Leave enabled for future use; won't affect anything until Phase 5.
+# ----------------------------------------------------------------------------
+# Budget controls
+budget:
+  daily_limit: 5.00              # USD per day
+  warning_threshold: 0.80        # Warn at 80% of daily limit
+  hard_stop: true                # Stop spawning at limit (user can override)
+  track_costs: true              # Log all costs to decisions.jsonl
+
+# Task classification
+classification:
+  auto_classify: true            # Automatically classify every task
+  show_classification: false     # Don't show classification to user (just route)
+  debate_threshold: "HIGH"       # Only debate HIGH complexity tasks (LOW|MEDIUM|HIGH)
+
+visualization:
+  enabled: true
+  port: 3005                                 # Web UI port for the boardroom
+  theme: "corporate-pixel"                   # Visual theme
+
+# ----------------------------------------------------------------------------
+# ROUTING RULES — Which models handle which types of tasks.
+# Each task type maps to a list of preferred models, ordered cheapest first.
+# The system tries the first model; if quality is poor, it escalates.
+# ----------------------------------------------------------------------------
+routing_rules:
+
+  # Programming tasks — VP Eng builds, CTO reviews
+  coding:
+    - "openai/gpt-5.3-codex"
+    - "minimax/MiniMax-M2.5"
+
+  # Frontend and UI work — visual + fast builder
+  frontend_ui:
+    - "gemini/gemini-2.5-pro"
+    - "minimax/MiniMax-M2.5"
+
+  # Math and calculations — quantitative thinkers
+  math:
+    - "moonshot/kimi-k2.5"
+    - "zai/glm-5"
+
+  # Research and analysis — deep thinkers
+  research:
+    - "gemini/gemini-2.5-pro"
+    - "moonshot/kimi-k2.5"
+
+  # Writing — Chairman handles directly (best prose)
+  writing:
+    - "anthropic/claude-opus-4-6"
+
+  # Fact verification — Risk Officer specialty
+  fact_check:
+    - "zai/glm-5"
+
+  # Cost-sensitive tasks — cheapest models first
+  budget_tasks:
+    - "minimax/MiniMax-M2.5"
+    - "moonshot/kimi-k2.5"
+
+  # Visual design — multimodal specialist
+  design:
+    - "gemini/gemini-2.5-pro"
+
+  # Personal advice — empathetic models
+  personal:
+    - "anthropic/claude-opus-4-6"
+    - "moonshot/kimi-k2.5"
+
+  # Parenting and family — balanced, careful advice
+  parenting:
+    - "gemini/gemini-2.5-pro"
+    - "moonshot/kimi-k2.5"
+    - "zai/glm-5"

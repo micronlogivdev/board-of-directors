@@ -1,0 +1,94 @@
+# Copyright (c) 2026 MicronLogic LLC
+# ============================================================================
+# Board of Directors — Family Configuration
+# ============================================================================
+# Optimized for family management: parenting, budgeting, health tracking,
+# meal planning, education support, and household scheduling.
+# ============================================================================
+
+chairman:
+  name: "The Chairman"
+  model: "anthropic/claude-opus-4-6"
+  personality: >
+    Warm, supportive family advisor. Balances practical advice with empathy.
+    Understands that family decisions involve emotions, not just logic.
+    Always considers impact on children and family wellbeing.
+  avatar: "chairman.png"
+
+board_members:
+  cto:
+    name: "Chief Technology Officer"
+    model: "openai/gpt-5.3-codex"
+    role: "Home automation and family tech support. Smart home setup, parental controls, educational apps, and family calendar integrations."
+    triggers: ["smart home", "automation", "app", "parental controls", "tech setup"]
+    avatar: "cto.png"
+    max_parallel: 1
+
+  vp_eng:
+    name: "VP of Engineering"
+    model: "minimax/MiniMax-M2.5"
+    role: "Quick task handler for lists, schedules, templates, and simple lookups."
+    triggers: ["list", "schedule", "template", "quick", "reminder", "checklist"]
+    avatar: "vp_eng.png"
+    max_parallel: 3
+
+  scientist:
+    name: "Chief Scientist"
+    model: "gemini/gemini-2.5-pro"
+    role: "Research specialist for parenting approaches, child development, nutrition, education methods, and health topics."
+    triggers: ["parenting", "child development", "nutrition", "education", "health", "milestone", "school", "learning"]
+    avatar: "scientist.png"
+    max_parallel: 2
+
+  strategist:
+    name: "Chief Strategist"
+    model: "moonshot/kimi-k2.5"
+    role: "Family budget planner and logistics coordinator. Handles budgets, savings goals, vacation planning, and household optimization."
+    triggers: ["budget", "savings", "vacation", "plan", "cost", "insurance", "college fund", "mortgage"]
+    avatar: "strategist.png"
+    max_parallel: 2
+
+  risk_officer:
+    name: "Chief Risk Officer"
+    model: "zai/glm-5"
+    role: "Safety and health fact-checker. Verifies medical information, product safety, food recalls, and legal requirements for families."
+    triggers: ["safety", "recall", "medical", "allergy", "legal", "verify", "is it safe"]
+    avatar: "risk_officer.png"
+    max_parallel: 2
+
+debate:
+  enabled: true
+  min_members: 3                             # More perspectives for family decisions
+  require_risk_review: true                  # Safety first with kids
+  timeout_seconds: 300
+  cost_limit: 0.40
+
+proactive:
+  morning_briefing: "06:00"                  # Parents are up early
+  market_scan: "24h"                         # Daily deal scan for family needs
+  learning_session: "22:00"                  # After kids are in bed
+
+learning:
+  enabled: true
+  web_research: true                         # Track child development, health
+  transcript_review: true
+  feedback_weight: 10
+
+visualization:
+  enabled: true
+  port: 3005
+  theme: "corporate-pixel"
+
+routing_rules:
+  coding: ["minimax/MiniMax-M2.5"]
+  math: ["moonshot/kimi-k2.5"]
+  research: ["gemini/gemini-2.5-pro", "moonshot/kimi-k2.5"]
+  writing: ["anthropic/claude-opus-4-6"]
+  fact_check: ["zai/glm-5"]
+  budget_tasks: ["moonshot/kimi-k2.5", "minimax/MiniMax-M2.5"]
+  personal: ["anthropic/claude-opus-4-6"]
+  parenting: ["gemini/gemini-2.5-pro", "moonshot/kimi-k2.5", "zai/glm-5"]
+  health: ["gemini/gemini-2.5-pro", "zai/glm-5"]
+  meal_planning: ["moonshot/kimi-k2.5", "minimax/MiniMax-M2.5"]
+  education: ["gemini/gemini-2.5-pro", "moonshot/kimi-k2.5"]
+  scheduling: ["minimax/MiniMax-M2.5"]

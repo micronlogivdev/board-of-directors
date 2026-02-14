@@ -1,0 +1,4 @@
+# Copyright (c) 2026 MicronLogic LLC
+# Board of Directors — Pattern Log
+# Each line is a JSON object recording discovered usage patterns.
+# Format: {"timestamp": "ISO-8601", "pattern": "...", "action": "...", "confidence": "high|medium|low", "applied": false}

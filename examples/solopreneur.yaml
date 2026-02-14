@@ -1,0 +1,95 @@
+# Copyright (c) 2026 MicronLogic LLC
+# ============================================================================
+# Board of Directors — Solopreneur Configuration
+# ============================================================================
+# Optimized for solo business owners running POD, e-commerce, and content
+# creation businesses. Emphasizes cost savings, market scanning, and
+# creative support.
+# ============================================================================
+
+chairman:
+  name: "The Chairman"
+  model: "anthropic/claude-opus-4-6"
+  personality: >
+    Business-savvy executive focused on ROI, efficiency, and growth.
+    Understands the solopreneur grind — time is the scarcest resource.
+    Prioritizes actionable advice over analysis paralysis.
+  avatar: "chairman.png"
+
+board_members:
+  cto:
+    name: "Chief Technology Officer"
+    model: "openai/gpt-5.3-codex"
+    role: "Technical lead for store automation, API integrations, and custom tools."
+    triggers: ["code", "API", "automation", "integration", "Shopify", "script"]
+    avatar: "cto.png"
+    max_parallel: 1                          # Minimize expensive model usage
+
+  vp_eng:
+    name: "VP of Engineering"
+    model: "minimax/MiniMax-M2.5"
+    role: "Quick builder for landing pages, email templates, and simple automations."
+    triggers: ["build", "template", "landing page", "email", "quick", "CSS"]
+    avatar: "vp_eng.png"
+    max_parallel: 4
+
+  scientist:
+    name: "Chief Scientist"
+    model: "gemini/gemini-2.5-pro"
+    role: "Design specialist and trend researcher. Analyzes competitor designs, creates mockups, reviews visual content."
+    triggers: ["design", "mockup", "trend", "niche", "visual", "image", "brand"]
+    avatar: "scientist.png"
+    max_parallel: 2
+
+  strategist:
+    name: "Chief Strategist"
+    model: "moonshot/kimi-k2.5"
+    role: "Business strategist focused on pricing, market positioning, and growth tactics for POD and e-commerce."
+    triggers: ["pricing", "market", "growth", "strategy", "competition", "ROI", "budget"]
+    avatar: "strategist.png"
+    max_parallel: 3
+
+  risk_officer:
+    name: "Chief Risk Officer"
+    model: "zai/glm-5"
+    role: "Compliance checker for marketplace rules, copyright, trademark, and tax obligations."
+    triggers: ["copyright", "trademark", "tax", "compliance", "legal", "policy"]
+    avatar: "risk_officer.png"
+    max_parallel: 2
+
+debate:
+  enabled: true
+  min_members: 2                             # Smaller debates for speed
+  require_risk_review: true
+  timeout_seconds: 180                       # 3 min — solopreneurs need speed
+  cost_limit: 0.30                           # Tighter budget
+
+proactive:
+  morning_briefing: "06:30"                  # Early start
+  market_scan: "3h"                          # More frequent — markets move fast
+  learning_session: "02:00"
+
+learning:
+  enabled: true
+  web_research: true                         # Critical for trend spotting
+  transcript_review: true
+  feedback_weight: 10
+
+visualization:
+  enabled: true
+  port: 3005
+  theme: "corporate-pixel"
+
+routing_rules:
+  coding: ["minimax/MiniMax-M2.5", "openai/gpt-5.3-codex"]
+  frontend_ui: ["minimax/MiniMax-M2.5", "gemini/gemini-2.5-pro"]
+  math: ["moonshot/kimi-k2.5"]
+  research: ["moonshot/kimi-k2.5", "gemini/gemini-2.5-pro"]
+  writing: ["anthropic/claude-opus-4-6"]
+  fact_check: ["zai/glm-5"]
+  budget_tasks: ["minimax/MiniMax-M2.5"]
+  design: ["gemini/gemini-2.5-pro"]
+  personal: ["anthropic/claude-opus-4-6"]
+  marketing: ["moonshot/kimi-k2.5", "gemini/gemini-2.5-pro"]
+  pod_design: ["gemini/gemini-2.5-pro", "moonshot/kimi-k2.5"]
+  ecommerce: ["moonshot/kimi-k2.5", "minimax/MiniMax-M2.5"]

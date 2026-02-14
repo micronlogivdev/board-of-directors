@@ -1,0 +1,4 @@
+# Copyright (c) 2026 MicronLogic LLC
+# Board of Directors — Decision Log
+# Each line is a JSON object recording every routing decision and outcome.
+# Format: {"timestamp": "ISO-8601", "task": "...", "domain": "...", "route": "...", "debate": false, "cost_estimate": "$0.00", "outcome": "success|escalated|failed", "user_satisfaction": null}
